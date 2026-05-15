@@ -1,75 +1,64 @@
-# RU-ArcPort Drift-CPS
+# RU-ArcPort Drift-CPS Conforml
 
-RU-ArcPort Drift-CPS is an educational Python prototype for synthetic event
-stream simulation, OOD risk scoring, drift monitoring and adaptive decision
-thresholding.
+## Описание проекта
 
-## Important note
+RU-ArcPort Drift-CPS Conforml — учебный Python-проект, демонстрирующий работу программного прототипа для потокового анализа событий, оценки OOD-риска, мониторинга дрейфа данных и адаптивного изменения порога принятия решений.
 
-The project uses a synthetic event stream. It does not use real camera,
-sensor or infrastructure data. The goal is to demonstrate the logic of the
-decision layer in a reproducible Python project.
+Проект моделирует ситуацию, в которой система получает поток событий, рассчитывает несколько скорингов неопределённости, объединяет их в общий показатель `risk_fusion`, отслеживает изменение распределения данных и принимает решение: принять событие как штатное или пометить его как неизвестное.
 
-## No external dependencies
+## Важное уточнение
 
-This version uses only the Python standard library. It does not require
-`numpy`, `pandas`, `scipy`, `scikit-learn` or `matplotlib`.
+В проекте используются синтетические данные.
 
-## What the project does
+Это означает, что данные не получены с реальных камер, сенсоров или объектов инфраструктуры. Поток событий создаётся программно для демонстрации логики работы прототипа.
 
-- generates a synthetic stream of events;
-- calculates several OOD scores;
-- combines scores into `risk_fusion`;
-- monitors drift using PSI and KS statistics;
-- adapts the decision threshold;
-- saves CSV/JSON outputs;
-- builds SVG charts for analysis.
+Проект является учебным прототипом и не является готовой промышленной системой обнаружения БПЛА.
 
-## Project structure
+## Цель проекта
 
-```text
-main.py              # Main entry point
-simulate_stream.py   # Synthetic event stream generation
-policy.py            # Decision policy and adaptive threshold logic
-metrics.py           # Metric calculation
-plots.py             # SVG plot generation
-outputs/             # Generated CSV/JSON files
-figures/             # Generated SVG plots
-requirements.txt     # No external dependencies
-pyproject.toml       # Ruff and Black settings
-run_project.ps1      # PowerShell launch script
-```
+Цель проекта — показать работу воспроизводимого Python-прототипа, который:
 
-## Launch on Windows PowerShell
+- генерирует синтетический поток событий;
+- рассчитывает OOD-скоринги;
+- объединяет скоринги в итоговый показатель риска;
+- отслеживает статистический дрейф данных;
+- адаптирует порог принятия решений;
+- сохраняет результаты эксперимента;
+- формирует графики для анализа.
 
-Open PowerShell in the project folder and run:
+## Что реализовано
 
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.\run_project.ps1
-```
+В проекте реализованы следующие компоненты:
 
-## Manual launch
+- генерация синтетического потока событий;
+- разделение потока на фазы наблюдения:
+  - `nominal`;
+  - `snow_drift`;
+  - `fog_night`;
+- расчёт нескольких OOD-скорингов:
+  - `mahalanobis_score`;
+  - `energy_score`;
+  - `entropy_score`;
+  - `inverse_max_probability`;
+- расчёт итогового показателя `risk_fusion`;
+- адаптивный порог `theta_cp`;
+- мониторинг дрейфа с использованием PSI и KS;
+- сохранение результатов в CSV и JSON;
+- построение графиков в формате SVG.
 
-```powershell
-python main.py
-```
-
-## Generated results
-
-After launch, the project creates:
+## Структура проекта
 
 ```text
-outputs/stream_events.csv
-outputs/drift_monitor.csv
-outputs/metrics_summary.csv
-outputs/run_summary.json
-
-figures/risk_fusion_threshold.svg
-figures/drift_monitor.svg
-figures/metrics_summary.svg
-```
-
-## Author
-
-Fill in your full name and group before submitting.
+main.py                  # Главный файл запуска проекта
+simulate_stream.py       # Генерация синтетического потока событий
+policy.py                # Логика принятия решений и адаптации порога
+metrics.py               # Расчёт метрик качества
+plots.py                 # Построение графиков в формате SVG
+requirements.txt         # Файл зависимостей
+README.md                # Описание проекта
+.gitignore               # Исключения для Git
+pyproject.toml           # Настройки форматирования и проверки кода
+run_project.ps1          # Скрипт запуска через PowerShell
+git_upload_commands.ps1  # Скрипт для загрузки проекта на GitHub
+outputs/                 # Папка с результатами эксперимента
+figures/                 # Папка с графиками
