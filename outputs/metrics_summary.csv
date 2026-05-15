@@ -1,0 +1,6 @@
+method,auroc,fpr_at_95_tpr
+mahalanobis_score,0.9705,0.2128
+energy_score,0.973,0.2029
+entropy_score,0.9711,0.2162
+inverse_max_probability,0.9722,0.2001
+risk_fusion,0.9493,0.3277

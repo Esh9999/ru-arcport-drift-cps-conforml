@@ -1,0 +1,11 @@
+{
+    "frames_total": 12000.0,
+    "alpha": 0.1,
+    "window_size": 400.0,
+    "theta_initial": 0.3317,
+    "theta_final": 0.996,
+    "unknown_share": 0.1993,
+    "alarm_share": 0.0877,
+    "psi_max": 12.4339,
+    "ks_max": 0.955
+}

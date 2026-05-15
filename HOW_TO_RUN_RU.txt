@@ -1,0 +1,27 @@
+КАК ЗАПУСТИТЬ ПРОЕКТ ЧЕРЕЗ POWERSHELL
+
+1. Распакуй архив.
+2. Открой папку проекта, где лежит run_project.ps1.
+3. В пустом месте папки нажми Shift + ПКМ.
+4. Выбери "Открыть окно PowerShell здесь".
+5. Выполни команды:
+
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\run_project.ps1
+
+Эта версия НЕ устанавливает библиотеки через pip.
+Интернет не нужен.
+
+После запуска появятся папки:
+- outputs
+- figures
+
+КАК ЗАЛИТЬ НА GITHUB
+
+1. Создай пустой репозиторий на GitHub.
+2. В PowerShell в папке проекта выполни:
+
+.\git_upload_commands.ps1
+
+3. Вставь ссылку на репозиторий, например:
+https://github.com/USERNAME/ru-arcport-drift-cps.git
